@@ -35,10 +35,7 @@ public class InteractionScreenController : MonoBehaviour
         foreach(var option in optionsButtons) 
         {
             LeanTween.scale(option, new Vector3(1,1,1), 0.2f);
-
-            //LeanTween.
         }
-
     }
 
     public void ShowMainScreen()
@@ -53,9 +50,18 @@ public class InteractionScreenController : MonoBehaviour
 
     public void ShowOptionScreen()
     {
-        //optionScreen.SetActive(true);
-        EnableOptionButtons();
-        HideMainScreen();
+        string[] videoFiles = Directory.GetFiles(Application.streamingAssetsPath).Where(file => supportedExtensions.Contains(Path.GetExtension(file).ToLower())).ToArray();
+        if (videoFiles.Length > 0)
+        {
+
+            EnableOptionButtons();
+            HideMainScreen();
+        }
+        else
+        {
+            WarningCard.instance.ShowWarning("No video file found");
+            return;
+        }
     }
 
     public void HideOptionScreen()
